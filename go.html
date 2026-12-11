@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SB TUBE</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#0b1020;color:#fff;text-align:center;padding:40px 20px;margin:0}
+h2{color:#ff8a00;margin:0 0 14px}
+a.b{display:inline-block;margin:8px;padding:14px 24px;border-radius:24px;background:#ff7a00;color:#fff;text-decoration:none;font-weight:700}
+a.g{background:#12b76a}
+p{color:#9aa6d4}
+</style></head>
+<body>
+<h2>SB TUBE</h2>
+<p id="m">Opening the video in SB TUBE...</p>
+<a class="b" id="o" href="#">Open in SB TUBE</a><br>
+<a class="b g" id="d" href="#">Download SB TUBE</a>
+<script>
+// ?v=VIDEO_ID&dl=DOWNLOAD_LINK
+// If SB TUBE is installed it opens the video inside the app.
+// If not, the phone opens the download link instead.
+var P = new URLSearchParams(location.search);
+var vid = (P.get("v") || "").replace(/[^A-Za-z0-9_-]/g, "");
+var dl = P.get("dl") || "";
+var pkg = "com.sbedit94.offcial";
+var dlEl = document.getElementById("d"), oEl = document.getElementById("o"), mEl = document.getElementById("m");
+dlEl.href = dl || "https://www.youtube.com/";
+function intentUrl() {
+  var fb = encodeURIComponent(dl || "https://www.youtube.com/");
+  return "intent://youtu.be/" + vid + "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + fb + ";end";
+}
+if (!vid) {
+  mEl.textContent = "This link is not valid.";
+  oEl.style.display = "none";
+} else {
+  oEl.href = intentUrl();
+  if (/Android/i.test(navigator.userAgent)) {
+    location.href = intentUrl();
+  } else {
+    mEl.textContent = "Open this link on your Android phone.";
+    oEl.href = "https://youtu.be/" + vid;
+  }
+}
+</script>
+</body></html>
